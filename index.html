@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Undangan Digital</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .overlay h2 {
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="bgm" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LAYER KLIK -->
+<div class="overlay" onclick="playMusic()">
+  <h2>?? Buka Undangan</h2>
+</div>
+
+<!-- EMBED CANVA -->
+<div style="position: relative; width: 100%; height: 0; padding-top: 177.7778%;
+ padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16);
+ margin-top: 0; margin-bottom: 0; overflow: hidden;
+ border-radius: 8px; will-change: transform;">
+
+  <iframe loading="lazy"
+    style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none;"
+    src="https://www.canva.com/design/DAG9jSn_dIM/mRSvib3yXSeWAfWNDfxThA/view?embed"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<script>
+  function playMusic() {
+    const audio = document.getElementById("bgm");
+    audio.play();
+    document.querySelector(".overlay").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
